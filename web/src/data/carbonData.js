@@ -1,0 +1,407 @@
+/**
+ * UN1CA Carbon — Structured Product, Release, Devlog & Documentation Data
+ * Source of truth synced from github.com/alrigroup/un1ca-carbon
+ * Pure ES module data — zero HTML strings, zero runtime side effects.
+ */
+
+export const PRODUCT = {
+  name: 'UN1CA Carbon',
+  tagline: 'An open-source tweak of stock Samsung One UI that brings software-locked features from newer Galaxy phones to older devices—cleaned up, debloated, and tuned by the community.',
+  version: 'v1.2.1',
+  series: 'IX (One UI 9)',
+  os: 'One UI 9.0 (IX) • Android 17 • SDK 37',
+  targetDevice: 'Galaxy S23 (SM-S911B / SM-S9110 / dm1q)',
+  baseFirmware: 'S911BXXUAGZIF',
+  firmwareBit: 'FIRMWARE BIT A (SW REV: A / Binary A)',
+  securityPatch: '2026-10-05',
+  kernel: 'GoRhanHee Linux 5.15.220',
+  root: 'KernelSU-Next + SuSFS v2.3.0 + NoMount v2.2.0',
+  signing: 'OFFICIAL_CARBON_KEYS • RSA-4096',
+  organization: 'ALRI Group / ALRI Development',
+  maintainer: '@alexsanderalri',
+  license: 'ARGLP & Upstream GPL-3.0',
+  repoUrl: 'https://github.com/alrigroup/un1ca-carbon',
+  issuesUrl: 'https://github.com/alrigroup/un1ca-carbon/issues',
+  newIssueUrl: 'https://github.com/alrigroup/un1ca-carbon/issues/new',
+  driveUrl: 'https://drive.google.com/file/d/1uz2626y9vmr4lhf3B3-ja9JbFrRYWu69/view?usp=drive_link',
+  driveFolderUrl: 'https://drive.google.com/drive/folders/1lWvasfMYxzV-fEZ3UvhUvL9PKS4u7G5J?usp=drive_link',
+  ksuManagerUrl: 'https://t.me/ksunext_ci/15234',
+  discordUrl: 'https://dsc.gg/alrigroup',
+  telegramUrl: 'https://t.me/alexsanderalri',
+  xdaUrl: 'https://xdaforums.com/t/rom-17-0-oneui-9-0-dm1q-s911b-un1ca-carbon-ix-v1-1-bit-a.4805565/',
+};
+
+export const HIGHLIGHTS = [
+  {
+    id: 'play-integrity-strong',
+    category: 'Attestation & Stealth',
+    title: 'Play Integrity Strong',
+    metric: 'STRONG • 0 Detections',
+    summary: 'Passes MEETS_BASIC_INTEGRITY, MEETS_DEVICE_INTEGRITY, and MEETS_STRONG_INTEGRITY out of the box with zero detections on Native Detector and Duck Detector.',
+  },
+  {
+    id: 'rsa-4096-signing',
+    category: 'Cryptography',
+    title: 'RSA-4096 Private Signing',
+    metric: 'OFFICIAL_CARBON_KEYS',
+    summary: 'Completely decoupled from public AOSP test-keys. Every partition and system package is signed with ALRI GROUP’s dedicated 4-tier RSA 4096-bit keyset and audited via SLSA/SBOM manifests.',
+  },
+  {
+    id: 'gorhanhee-kernel-stack',
+    category: 'Kernel & Root',
+    title: 'GoRhanHee Kernel + Stealth Root',
+    metric: 'Linux 5.15.220 • SuSFS 2.3.0',
+    summary: 'Pre-packaged Snapdragon 8 Gen 2 kernel featuring KernelSU-Next (build 33452), SuSFS v2.3.0, NoMount v2.2.0, and synchronized vendor/system DLKM modules.',
+  },
+  {
+    id: 'display-calibration-120hz',
+    category: 'Display & Motion',
+    title: 'Native 120Hz Flat Display Calibration',
+    metric: '5ms UI Latency • 0.85x Physics',
+    summary: 'Zero-flicker adaptive 120Hz tuning on dm1q with Qualcomm WALT frame pacing on Skia Vulkan, 0.85x animation scaling, and purged Privacy Display red-dot artifacts.',
+  },
+  {
+    id: 'authentic-fbe-v2',
+    category: 'Storage Security',
+    title: 'Authentic FBE v2 Encryption',
+    metric: 'Hardware UFS 4.0 • Zero DFE',
+    summary: 'Preserves genuine Samsung hardware-backed File-Based Encryption on UFS 4.0 storage with full TWRP Format Data compatibility—no fragile Disable Force Encryption hacks.',
+  },
+  {
+    id: 'multilingual-now-nudge',
+    category: 'Offline Intelligence',
+    title: 'Multilingual Now Nudge',
+    metric: '10 Languages • 214 Categories',
+    summary: 'Instant offline contextual smart replies across WhatsApp, Telegram, and SMS in EN, PT, ES, ZH, DE, IT, JA, FR, KO, and ID with zero local LLM crash overhead.',
+  },
+  {
+    id: 'pro-video-4k120',
+    category: 'Camera & Imaging',
+    title: 'Pro Video 4K 120 FPS & HDR Stability',
+    metric: '4K @ 120fps • Superfine JPEG',
+    summary: 'Unlocks 3840x2160 120 FPS Pro Video, continuous background music during recording, superfine JPEG encoding, stabilized 60 FPS HDR tone mapping, and native LOG Video toggles.',
+  },
+  {
+    id: 'carbon-performance-selector',
+    category: 'Performance',
+    title: 'Carbon Performance Selector',
+    metric: 'Light • Normal • Performance',
+    summary: 'Native One UI Settings dropdown controlling Cortex-X3 and Adreno 740 clock floors, backed by 8 GB ZSTD ZRAM and KonaBess GPU voltage tuning.',
+  },
+  {
+    id: 'standby-deep-sleep',
+    category: 'Power Efficiency',
+    title: 'Standby Deep Sleep Optimization',
+    metric: '0.5%–0.8%/hr Idle Drain',
+    summary: 'Eliminates 200+ hourly European carrier IMS wake loops and halts background sensor hub polling from SDHMS while preserving adaptive charging regulation.',
+  },
+];
+
+export const FALLBACK_RELEASES = [
+  {
+    tag: 'IX-v1.2.1',
+    name: 'UN1CA Carbon IX v1.2.1 [One UI 9.0 Stable / GZIF] — Galaxy S23 (dm1q)',
+    channel: 'hotfix',
+    publishedAt: '2026-11-16T22:17:22Z',
+    filename: 'UN1CA_Carbon_IX_1.2.1_dm1q_GZIF.zip',
+    size: '8.17 GB',
+    sha256: '6c5298303896cccb3eabf9676d67fb8bbed584703d9ae4dfb774ca0b8c45ead3',
+    downloadUrl: 'https://drive.google.com/file/d/1uz2626y9vmr4lhf3B3-ja9JbFrRYWu69/view?usp=drive_link',
+    releaseUrl: 'https://github.com/alrigroup/un1ca-carbon/releases/tag/IX-v1.2.1',
+    highlights: [
+      'Restored WindowManagerService null-safety for mPrivacyDisplayController, resolving Quick Settings edit crashes and Rescue Party reboot loops.',
+      'Guarded AudioTask microphone capture in framework.jar so Camera launches cleanly while Spotify, Apple Music, or YouTube Music plays in the background.',
+      'Preserved zero-red-dot Display Settings integrity on dm1q hardware.',
+      'Dirty flash supported over v1.0, v1.1, and v1.2 via TWRP or adb sideload.',
+    ],
+    changelogSections: [
+      {
+        title: 'SystemUI & WindowManager Null-Safety (Hotfix)',
+        items: [
+          'Added null-pointer guard in WindowManagerService (services.jar) for mPrivacyDisplayController so getPrivacyDisplayCustomAppList returns an empty ArrayList instead of throwing NullPointerException.',
+          'Ensured requestPrivacyDisplayEnable restores Binder identity safely and setAppPolicy returns early on dm1q hardware.',
+          'Eliminated Android Rescue Party reboot loops triggered by repeated SystemUI crashes.',
+          'Preserved SEC_FLOATING_FEATURE_LCD_CONFIG_PRIVACY_DISPLAY=0 to keep Display Settings free of persistent red badges.',
+        ],
+      },
+      {
+        title: 'Camera & Background Audio Stabilization (Hotfix)',
+        items: [
+          'Wrapped AudioRecord.Builder.build() and state checks in com.samsung.android.speech.AudioTask (framework.jar) with an exception guard.',
+          'Prevented com.sec.android.app.camera crashes when concurrent background music playback causes Qualcomm audio HAL to reject voice-command capture.',
+          'Maintained full camera voice control operation when no background media playback is active.',
+        ],
+      },
+    ],
+  },
+  {
+    tag: 'IX-v1.2',
+    name: 'UN1CA Carbon IX v1.2 [One UI 9.0 Stable / GZIF] — Galaxy S23 (dm1q)',
+    channel: 'stable',
+    publishedAt: '2026-11-16T03:48:47Z',
+    filename: 'UN1CA_Carbon_IX_1.2_dm1q_GZIF.zip',
+    size: '8.17 GB',
+    sha256: '4044a3e208d5f51c47e14690394d9915ad86c6b861ece21b3131e37db5682a0f',
+    downloadUrl: 'https://drive.google.com/file/d/1KnW7g478gRYDkx1WvqnmXkuVrsfneZu1/view?usp=drive_link',
+    releaseUrl: 'https://github.com/alrigroup/un1ca-carbon/releases/tag/IX-v1.2',
+    highlights: [
+      'Upstreamed GoRhanHee Kernel to Linux 5.15.220 with KernelSU-Next build 33452, SuSFS v2.3.0, and NoMount v2.2.0.',
+      'Built native 10-language offline Now Nudge contextual engine covering 214 semantic categories with zero-config first-boot activation.',
+      'Unlocked 4K 120 FPS Pro Video, continuous music during recording, superfine JPEG, and stabilized 60 FPS HDR tone mapping.',
+      'Mitigated IMS alarm loops and SDHMS sensor wakelocks, restoring 0.5%–0.8%/hr deep sleep standby drain.',
+    ],
+    changelogSections: [
+      {
+        title: 'User Interface, Display & Aesthetics',
+        items: [
+          'Purged unsupported Privacy Display overlays from SecSettings, SystemUI, and services.jar to eliminate the permanent Display red dot badge.',
+          'Standardized Advanced Power Menu icons (Recovery and Flight Mode) with native 60dp circular framing.',
+          'Restored all 4 high-resolution Galaxy S23 stock wallpapers (Botanic Green, Cotton Flower, Misty Lilac, Phantom Black).',
+          'Added authentic Samsung One UI animated boot animation as a selectable third option in Carbon Settings.',
+          'Calibrated system default window, transition, and animator scales to 0.85x for snappy 120Hz responsiveness.',
+        ],
+      },
+      {
+        title: 'Camera & Media Subsystem',
+        items: [
+          'Unlocked 4K 120 FPS recording in Pro Video and Slow Motion modes on Snapdragon 8 Gen 2.',
+          'Enabled continuous background music playback during video recording, superfine JPEG default quality, and in-call camera activation.',
+          'Aligned 60 FPS camcorder modes on the ISOCELL S5KGN3 sensor to 8-bit multi-frame HDR, resolving Spectra ISP tone mapping collapse and ISO 6400 lock.',
+          'Preserved native LOG Video and HDR/HLG dynamic range toggles.',
+        ],
+      },
+      {
+        title: 'Battery, Power & Standby Efficiency',
+        items: [
+          'Throttled unprovisioned European carrier IMS switch loops, eliminating 200+ wake alarms per hour.',
+          'Revoked ACTIVITY_RECOGNITION and BODY_SENSORS permissions from SamsungDeviceHealthManagerService (sdhms) to freeze idle sensor polling.',
+          'Validated genuine deep sleep standby drain at 0.5%–0.8% per hour.',
+        ],
+      },
+      {
+        title: 'Intelligence, AI & Mainline Subsystems',
+        items: [
+          'Engineered offline 10-language Now Nudge pipeline (EN, PT, ES, ZH, DE, IT, JA, FR, KO, ID) in SamsungSmartSuggestions.apk with automatic first-boot defaults.',
+          'Bumped AODService_v80 versionCode to 999999999 to eliminate Galaxy Store update signature clashes.',
+          'Preserved native S23 apexd and gsid binaries so Google Play System Updates persist cleanly across reboots.',
+          'Integrated Samsung Now Brief (Moments.apk) and 400-dimension neural AI Semantic Search in Settings.',
+        ],
+      },
+      {
+        title: 'Kernel, Audio HAL & SM-S9110 Support',
+        items: [
+          'Upstreamed GoRhanHee Kernel to Linux 5.15.220 with KernelSU-Next (build 33452), SuSFS v2.3.0, and NoMount v2.2.0.',
+          'Verified Qualcomm WALT scheduler topology delivering 5ms median Skia Vulkan UI frame latency.',
+          'Stabilized SoundAlive 2025 PAL graph audio routing and advanced SM-S9110 Dual-SIM RIL triggers to early-init.',
+        ],
+      },
+    ],
+  },
+  {
+    tag: 'v1.1',
+    name: 'UN1CA Carbon IX v1.1 [One UI 9.0 Stable / GZIF] — Galaxy S23 (dm1q)',
+    channel: 'stable',
+    publishedAt: '2026-10-25T04:30:03Z',
+    filename: 'UN1CA_Carbon_IX_1.1_dm1q_GZIF.zip',
+    size: '8.04 GB',
+    sha256: 'cd77ec82803072cdba05b755ad7d5ff1d75ceaf4efe88281fe932a42d7ed5c8f',
+    downloadUrl: 'https://drive.google.com/file/d/1unr3tUWE6bpBaLCgJuGhLvDMZ6jZrZIg/view?usp=sharing',
+    releaseUrl: 'https://github.com/alrigroup/un1ca-carbon/releases/tag/v1.1',
+    highlights: [
+      'Promoted ROM base to official Samsung production firmware S911BXXUAGZIF (Firmware Bit A).',
+      'Introduced universal SM-S911B and SM-S9110 hardware detection with dynamic eSIM / Dual-SIM provisioning.',
+      'Launched ALRI GROUP private RSA-4096 4-tier signing and Carbon Engine C++20 DAG build pipeline.',
+      'Introduced Carbon Performance Selector, 8 GB ZSTD ZRAM, and KonaBess Adreno 740 GPU tuning.',
+    ],
+    changelogSections: [
+      {
+        title: 'Base Firmware & Multi-Variant Hardware',
+        items: [
+          'Promoted base from beta ZZI8 to Samsung official production firmware S911BXXUAGZIF (SW REV A).',
+          'Unified installer for European/Global SM-S911B and HK/TW/CN SM-S9110 Galaxy S23 hardware.',
+          'Added dynamic boot-time hardware initialization (unica_hardware_variant.rc) for DSDS on S9110 and eSIM on S911B.',
+        ],
+      },
+      {
+        title: 'Security & Private Signing',
+        items: [
+          'Signed production partitions and APKs with ALRI GROUP 4-tier RSA 4096-bit keyset (platform, releasekey, media, shared).',
+          'Implemented framework signature masking hooks in services.jar and purged KmxService and fabric_crypto to stop Samsung Account session logouts.',
+        ],
+      },
+      {
+        title: 'Performance, Audio & Build Infrastructure',
+        items: [
+          'Added native Light, Normal, and Performance selector in SecSettings alongside 8 GB ZSTD ZRAM and KonaBess GPU worker.',
+          'Fixed Bixby Text Call Qualcomm PAL routing, added Audio Eraser neural separation, and bypassed SmartView/Wireless DeX HDCP blocks.',
+          'Migrated build pipeline to Carbon Engine C++20 with DAG caching and cryptographic SLSA/SBOM build manifests.',
+        ],
+      },
+    ],
+  },
+];
+
+export const CREATOR_POSTS = [
+  {
+    id: 'rsa-4096-and-play-integrity-strong',
+    date: '2026-10-26',
+    author: '@alexsanderalri',
+    role: 'Lead Architect, ALRI Development',
+    tag: 'Security & Cryptography',
+    title: 'Leaving AOSP Test-Keys Behind: RSA-4096 Signing & Play Integrity Strong',
+    summary: 'How we decoupled UN1CA Carbon from public AOSP keys, built an audited C++20 SLSA/SBOM pipeline, and achieved clean Strong Integrity without compromising daily-driver stability.',
+    body: [
+      'Most custom ROMs still ship signed with public AOSP test-keys—an immediate red flag for modern banking apps, Play Integrity evaluators, and runtime security auditors. Starting with UN1CA Carbon IX v1.1, we completely severed that dependency by generating a dedicated 4-tier RSA 4096-bit corporate keyset (platform, releasekey, media, and shared) managed exclusively under OFFICIAL_CARBON_KEYS.',
+      'Signing alone is only half the equation on Samsung hardware. When a bootloader is unlocked (Knox 0x1), Samsung’s KmxService and fabric_crypto daemons repeatedly desynchronize cryptographic sessions, causing spontaneous Samsung Account logouts. We permanently removed those daemons and paired our private keyset with targeted framework signature hooks in services.jar so privileged system apps operate cleanly while setup-wizard integrity stays intact.',
+      'To guarantee reproducibility and auditability, we replaced legacy monolithic bash scripts with Carbon Engine C++20—an input-addressed DAG orchestrator that emits a full cryptographic build_manifest.json and human-readable forensic audit log for every single release. Combined with our stealth kernel stack, UN1CA Carbon passes MEETS_BASIC_INTEGRITY, MEETS_DEVICE_INTEGRITY, and MEETS_STRONG_INTEGRITY with zero detections across Native Detector and Duck Detector.',
+    ],
+  },
+  {
+    id: 'gorhanhee-kernel-and-stealth-stack',
+    date: '2026-11-14',
+    author: '@alexsanderalri',
+    role: 'Lead Architect, ALRI Development',
+    tag: 'Kernel & Systems',
+    title: 'Inside the GoRhanHee Linux 5.15.220 + SuSFS v2.3.0 Stealth Stack',
+    summary: 'Synchronizing Snapdragon 8 Gen 2 kernel modules, WALT frame pacing, KernelSU-Next build 33452, and NoMount v2.2.0 for invisible root and 5ms Skia Vulkan latency.',
+    body: [
+      'Delivering reliable root access on Android 17 without tripping anti-tamper heuristics requires tight alignment between the kernel, ramdisk, and dynamic loadable kernel modules. In IX v1.2, we upstreamed our integrated GoRhanHee kernel to Linux 5.15.220 for the Snapdragon 8 Gen 2 (sm8550/kalama) platform.',
+      'Rather than bolting root managers onto userspace, the kernel compiles KernelSU-Next (build 33452), SuSFS v2.3.0, and NoMount v2.2.0 directly into the driver layer while keeping vendor_dlkm and system_dlkm images strictly synchronized. This eliminates mount-table leaks and binder starvation freezes under heavy multitasking load.',
+      'On the scheduling side, we validated the Qualcomm WALT governor topology alongside our 0.85x One UI animation calibration. The result is a verified 5ms median UI rendering latency on Skia Vulkan, paired with an 8 GB ZSTD ZRAM swap pool and native Light, Normal, and Performance profiles accessible directly from Samsung Settings.',
+    ],
+  },
+  {
+    id: 'now-nudge-10-language-offline-engine',
+    date: '2026-11-15',
+    author: '@alexsanderalri',
+    role: 'Lead Architect, ALRI Development',
+    tag: 'On-Device Intelligence',
+    title: 'Engineering Now Nudge: Instant 10-Language Contextual Replies Without LLM Crashes',
+    summary: 'Why we built NowNudgeConversationBridge directly into SamsungSmartSuggestions.apk to deliver 214 semantic reply categories across 10 languages with zero battery penalty.',
+    body: [
+      'Porting One UI 9.0’s contextual intelligence to the Galaxy S23 exposed a harsh reality: spinning up a multi-gigabyte local LLM just to suggest a quick reply in WhatsApp or Telegram causes severe memory pressure, thermal spikes, and frequent background crashes on 8 GB RAM hardware.',
+      'Instead of shipping a fragile heavyweight inference loop, we engineered an offline deterministic contextual pipeline directly inside SamsungSmartSuggestions.apk (classes15.dex via NowNudgeConversationBridge). It maps incoming messages across 214 semantic categories in 10 global languages—English, Portuguese (PT-BR), Spanish, Mandarin Chinese, German, Italian, Japanese, French, Korean, and Indonesian.',
+      'We also automated first-boot provisioning through now_nudge_defaults.sh so Now Nudge, Now Brief, Smart Suggestions, and HoneyBoard’s Writing Assistant initialize out of the box with zero manual setup. Users get instant contextual reply pills across WhatsApp, Telegram, and SMS with effectively zero standby overhead.',
+    ],
+  },
+  {
+    id: 'deep-sleep-wakelocks-and-hotfix-v121',
+    date: '2026-11-16',
+    author: '@alexsanderalri',
+    role: 'Lead Architect, ALRI Development',
+    tag: 'Power & Reliability',
+    title: 'Hunting 200+ Hourly Wakelocks & Hardening SystemUI in Hotfix v1.2.1',
+    summary: 'How we cut idle drain to 0.5%–0.8%/hr by silencing carrier IMS retry loops and SDHMS sensor polling, followed by rapid null-safety fixes in IX v1.2.1.',
+    body: [
+      'Standby battery drain on ported Samsung firmware almost always traces back to two silent culprits: unprovisioned carrier IMS daemons and runaway health-service sensor polling. In our telemetry analysis of European SIM profiles, imsservice was firing over 200 wake alarms per hour—burning roughly 525 mAh overnight without the screen ever turning on.',
+      'By enforcing persist.radio.imsserviceswitch=false, ro.telephony.ims.alarm_throttle=true, and CscFeature_IMS_EnableAutoRetry=FALSE—and revoking continuous ACTIVITY_RECOGNITION and BODY_SENSORS polling permissions from SamsungDeviceHealthManagerService (sdhms)—we restored authentic deep sleep at 0.5%–0.8% per hour while keeping adaptive charging protection untouched.',
+      'Hours after v1.2 shipped, community reports highlighted two edge cases: a NullPointerException in WindowManagerService when editing Quick Settings due to a null mPrivacyDisplayController on dm1q, and a Camera crash when opening the viewfinder during active background music playback. Within 18 hours we shipped Hotfix v1.2.1 with strict null-safety guards in services.jar and an exception-safe AudioTask wrapper in framework.jar—verifying both fixes as a clean dirty flash.',
+    ],
+  },
+];
+
+export const FEEDBACK_TOPICS = [
+  {
+    id: 'bug-report',
+    title: 'Bug Report',
+    label: 'bug',
+    description: 'Report crashes, UI glitches, camera regressions, or standby drain. Include your device variant (SM-S911B / SM-S9110), ROM version, and logcat if available.',
+    cta: 'Open Bug Report',
+    url: 'https://github.com/alrigroup/un1ca-carbon/issues/new?labels=bug&title=%5BBug%5D%20&body=**Device%20Variant%20(SM-S911B%20%2F%20SM-S9110):**%0A**UN1CA%20Carbon%20Version:**%20IX%20v1.2.1%0A**Clean%20or%20Dirty%20Flash:**%0A%0A**Description:**%0A%0A**Steps%20to%20Reproduce:**%0A1.%20%0A2.%20%0A%0A**Logcat%20%2F%20Screenshots:**%0A',
+  },
+  {
+    id: 'feature-request',
+    title: 'Feature Request',
+    label: 'enhancement',
+    description: 'Propose new Carbon Settings toggles, One UI 9.0 system ports, localization improvements, or UX refinements for upcoming IX releases.',
+    cta: 'Request Feature',
+    url: 'https://github.com/alrigroup/un1ca-carbon/issues/new?labels=enhancement&title=%5BFeature%5D%20&body=**Feature%20Summary:**%0A%0A**Use%20Case%20%2F%20Benefit:**%0A%0A**Technical%20References%20(Optional):**%0A',
+  },
+  {
+    id: 'device-port-request',
+    title: 'Device Port Request',
+    label: 'enhancement',
+    description: 'Interested in bringing UN1CA Carbon to another Galaxy device or volunteering as a device tester/maintainer? Share hardware specs and firmware details.',
+    cta: 'Submit Port Inquiry',
+    url: 'https://github.com/alrigroup/un1ca-carbon/issues/new?labels=enhancement&title=%5BDevice%20Port%5D%20&body=**Target%20Device%20Model%20%26%20Codename:**%0A**Chipset%20%2F%20SoC:**%0A**Current%20Bootloader%20Bit:**%0A**Can%20you%20test%20builds%20%26%20capture%20logcats%3F:**%20Yes%20%2F%20No%0A',
+  },
+  {
+    id: 'kernel-performance-tuning',
+    title: 'Kernel & Performance Tuning',
+    label: 'enhancement',
+    description: 'Share WALT scheduler benchmarks, Adreno 740 GPU voltage curves, ZRAM profiles, or SuSFS / KernelSU-Next compatibility observations.',
+    cta: 'Submit Tuning Feedback',
+    url: 'https://github.com/alrigroup/un1ca-carbon/issues/new?labels=enhancement&title=%5BKernel%2FPerformance%5D%20&body=**Performance%20Profile%20(Light%20%2F%20Normal%20%2F%20Performance):**%0A**Kernel%20Version:**%20GoRhanHee%205.15.220%0A**Workload%20%2F%20Metric%20Observed:**%0A%0A**Proposed%20Tuning%20or%20Telemetry:**%0A',
+  },
+];
+
+export const INSTALL_STEPS = [
+  {
+    step: 1,
+    title: 'Verify Bootloader Firmware Bit A & Unlock',
+    warning: 'FIRMWARE BIT A REQUIRED (SW REV: A / Binary A). Flashing UN1CA Carbon IX on an older bootloader bit will fail to boot. Upgrade to official S911BXXUAGZIF (Bit A) via Odin first if needed.',
+    details: 'Confirm your Galaxy S23 (SM-S911B or SM-S9110 / dm1q) is running Firmware Bit A with OEM Unlocking enabled and bootloader unlocked.',
+    command: null,
+  },
+  {
+    step: 2,
+    title: 'Download & Verify SHA-256 Checksum',
+    warning: null,
+    details: 'Download UN1CA_Carbon_IX_1.2.1_dm1q_GZIF.zip (8.17 GB) from the official Google Drive mirror and verify its cryptographic integrity before transferring to the device.',
+    command: 'sha256sum UN1CA_Carbon_IX_1.2.1_dm1q_GZIF.zip # Expected: 6c5298303896cccb3eabf9676d67fb8bbed584703d9ae4dfb774ca0b8c45ead3',
+  },
+  {
+    step: 3,
+    title: 'Boot TWRP 3.7.1_12-0 & Prepare Partitions',
+    warning: 'Clean installs require Format Data (typing yes) to initialize authentic Samsung FBE v2 encryption. Back up all internal storage beforehand.',
+    details: 'Boot into TWRP Recovery for dm1q. For a clean installation, go to Wipe > Format Data, type yes, and confirm. Upgrading from UN1CA Carbon IX v1.0, v1.1, or v1.2 supports dirty flashing (Wipe Cache and Dalvik recommended).',
+    command: null,
+  },
+  {
+    step: 4,
+    title: 'Flash Signed Package via TWRP or ADB Sideload',
+    warning: null,
+    details: 'Transfer the verified ZIP to /sdcard/ via MTP or USB-OTG and flash via TWRP Install, or stream directly from your workstation over ADB Sideload.',
+    command: 'adb sideload UN1CA_Carbon_IX_1.2.1_dm1q_GZIF.zip',
+  },
+  {
+    step: 5,
+    title: 'Reboot System & Install KernelSU-Next Manager',
+    warning: null,
+    details: 'Tap Reboot System in TWRP. First boot takes 2–4 minutes while ART and Now Nudge defaults initialize. Install KernelSU-Next CI Build #15234 to manage root permissions and SuSFS stealth modules.',
+    command: null,
+  },
+];
+
+export const FAQ = [
+  {
+    id: 'firmware-bit-a',
+    question: 'Why does UN1CA Carbon IX require Firmware Bit A (SW REV A)?',
+    answer: 'UN1CA Carbon IX is built directly on Samsung’s production One UI 9.0 / Android 17 firmware (S911BXXUAGZIF), whose trustzone, modem, and bootloader partitions enforce Binary A (SW REV A). Attempting to boot Android 17 vendor blobs on older bootloader bits causes signature or TrustZone panics. Always flash the matching Bit A base via Odin before installing.',
+  },
+  {
+    id: 'dirty-flash-vs-clean',
+    question: 'Can I dirty flash IX v1.2.1 over an earlier UN1CA Carbon build?',
+    answer: 'Yes. Upgrading from UN1CA Carbon IX v1.0, v1.1, or v1.2 to IX v1.2.1 is fully supported via dirty flash in TWRP or adb sideload (wipe Cache and Dalvik after flashing). If you are coming from Stock One UI or another custom ROM, a full Format Data in TWRP is mandatory to properly initialize authentic Samsung FBE v2 encryption.',
+  },
+  {
+    id: 'play-integrity-banking',
+    question: 'Do banking apps, Google Wallet, and Play Integrity Strong work?',
+    answer: 'Yes. UN1CA Carbon IX ships signed with private ALRI GROUP RSA-4096 keys (zero AOSP test-keys) and integrates GoRhanHee Linux 5.15.220 with KernelSU-Next, SuSFS v2.3.0, and NoMount v2.2.0. Out of the box, it passes MEETS_BASIC_INTEGRITY, MEETS_DEVICE_INTEGRITY, and MEETS_STRONG_INTEGRITY with zero detections on Native Detector and Duck Detector.',
+  },
+  {
+    id: 's911b-vs-s9110',
+    question: 'Is the same ZIP compatible with both SM-S911B and SM-S9110?',
+    answer: 'Yes. Since IX v1.1, UN1CA Carbon ships as a single universal dm1q package. Our early-init hardware detection script (unica_hardware_variant.rc) automatically configures Dual-SIM Dual-Standby (DSDS) for Hong Kong, Taiwan, and China SM-S9110 units while preserving native eSIM functionality on Global and European SM-S911B units.',
+  },
+  {
+    id: 'private-rsa-keys-and-manifest',
+    question: 'How can I verify that a downloaded build is authentic and untampered?',
+    answer: 'Every official release is signed with OFFICIAL_CARBON_KEYS (RSA-4096) and published alongside a .sha256 checksum file, an SLSA/SBOM build_manifest.json cataloging deep hashes of every recompiled APK and JAR, and a human-readable build_forensic_audit.log generated by Carbon Engine C++20.',
+  },
+  {
+    id: 'play-system-and-galaxy-store',
+    question: 'Will Google Play System Updates or Galaxy Store break system apps?',
+    answer: 'No. In IX v1.2, we preserved native Galaxy S23 apexd and gsid binaries so Android 17 Google Play System (Mainline) updates stage and persist across reboots without rolling back. We also bumped AODService_v80 versionCode to 999999999 so Galaxy Store recognizes it as up to date and never triggers signature-mismatch update errors.',
+  },
+];

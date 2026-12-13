@@ -1,0 +1,47 @@
+ALRIGROUP@APPMAKE
+{
+  "name": "carbon-un1ca-web",
+  "bin": "carbon-un1ca.web.arapp",
+  "version": "1.2.1",
+  "runtime": "native",
+  "entry": "carbon-un1ca.web.exe",
+  "platforms": {
+    "windows": {
+      "entry": "carbon-un1ca.web.exe"
+    },
+    "linux": {
+      "entry": "carbon_un1ca_web"
+    },
+    "linux-x64": {
+      "entry": "carbon_un1ca_web"
+    },
+    "linux-arm64": {
+      "entry": "carbon_un1ca_web"
+    }
+  },
+  "build": {
+    "staging": "$ARCORE/.staging/$APP_NAME",
+    "steps": [
+      {
+        "name": "spa",
+        "cmd": "node rebuild.mjs",
+        "cwd": "web"
+      },
+      {
+        "name": "arweb",
+        "cmd": "$ARWE_BUILD build . --out $STAGING/build"
+      }
+    ],
+    "cleanup": [
+      "build",
+      "web/dist"
+    ]
+  },
+  "files": [
+    "carbon_un1ca_web",
+    "config.arwe",
+    "build/main.arweb",
+    "robots.txt",
+    "sitemap.xml"
+  ]
+}

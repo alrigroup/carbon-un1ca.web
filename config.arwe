@@ -1,0 +1,26 @@
+# ARWE Configuration for carbon-un1ca.web
+[app]
+name=carbon-un1ca-web
+port=3017
+bind=127.0.0.1
+cache_busting=yes
+copyright=/*Copyright (c) 2026 ALRIGROUP. All rights reserved.*/
+
+[arws]
+gateway=127.0.0.1:9500
+route.host=carbon-un1ca.alri.dev, localhost, 127.0.0.1
+route.path=/*
+route.mode=production
+
+[unit:main]
+source=web/dist/
+entry=main.arhtml
+route=/
+compile=main.js
+compile.lang=js
+obfuscate=no
+copyright=`/*
+THIRD-PARTY NOTICES
+This distribution bundles React and React DOM (MIT License, Meta Platforms, Inc.)
+and lucide-react (ISC License, Lucide Contributors).
+*/`
