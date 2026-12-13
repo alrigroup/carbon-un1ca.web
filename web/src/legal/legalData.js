@@ -53,14 +53,14 @@ export const LEGAL_DOCS = {
     terms: {
       eyebrow: 'LEGAL / TERMS OF USE',
       title: 'Terms of Use',
-      subtitle: 'UN1CA Carbon Official Portal (carbon-un1ca.alri.dev) — ALRI Development / ALRI Group',
+      subtitle: 'UN1CA Carbon Official Portal (un1ca-carbon.alri.dev) — ALRI Development / ALRI Group',
       sections: [
         {
           id: 'scope',
           num: '01',
           title: 'Acceptance & Scope',
           paragraphs: [
-            'By accessing carbon-un1ca.alri.dev or downloading software builds distributed for UN1CA Carbon, you agree to these Terms of Use published by ALRI Development, a division of ALRI Group.',
+            'By accessing un1ca-carbon.alri.dev or downloading software builds distributed for UN1CA Carbon, you agree to these Terms of Use published by ALRI Development, a division of ALRI Group.',
             'UN1CA Carbon is an independent custom ROM project based on One UI 9 and is not affiliated with, endorsed by, or sponsored by Samsung Electronics Co., Ltd.',
           ],
         },
@@ -102,7 +102,7 @@ export const LEGAL_DOCS = {
           num: '05',
           title: 'Disclaimer & Contact',
           paragraphs: [
-            'All software and documentation on carbon-un1ca.alri.dev are provided "as is", without warranty of any kind, express or implied. For legal or licensing inquiries, contact ALRI Group Legal at privacy@alrigroup.com.',
+            'All software and documentation on un1ca-carbon.alri.dev are provided "as is", without warranty of any kind, express or implied. For legal or licensing inquiries, contact ALRI Group Legal at privacy@alrigroup.com.',
           ],
         },
       ],
@@ -110,14 +110,14 @@ export const LEGAL_DOCS = {
     privacy: {
       eyebrow: 'LEGAL / PRIVACY POLICY',
       title: 'Privacy Policy',
-      subtitle: 'How ALRI Group & ALRI Development handle technical data on carbon-un1ca.alri.dev',
+      subtitle: 'How ALRI Group & ALRI Development handle technical data on un1ca-carbon.alri.dev',
       sections: [
         {
           id: 'controller',
           num: '01',
           title: 'Data Controller & DPO Contact',
           paragraphs: [
-            'ALRI Group (operating ALRI Development and UN1CA Carbon) acts as Data Controller for technical data processed on carbon-un1ca.alri.dev in accordance with LGPD (Brazil Law 13.709/2018) and GDPR where applicable.',
+            'ALRI Group (operating ALRI Development and UN1CA Carbon) acts as Data Controller for technical data processed on un1ca-carbon.alri.dev in accordance with LGPD (Brazil Law 13.709/2018) and GDPR where applicable.',
             'Privacy & DPO contact channel: privacy@alrigroup.com.',
           ],
         },
@@ -126,7 +126,7 @@ export const LEGAL_DOCS = {
           num: '02',
           title: 'Data Collected',
           paragraphs: [
-            'carbon-un1ca.alri.dev follows strict data minimization and collects no account credentials or device telemetry:',
+            'un1ca-carbon.alri.dev follows strict data minimization and collects no account credentials or device telemetry:',
           ],
           bullets: [
             'Edge security & request logs (IP address, user-agent, request trace ID) processed by ARWS/Cloudflare for DDoS mitigation and service availability.',
@@ -156,14 +156,14 @@ export const LEGAL_DOCS = {
     cookies: {
       eyebrow: 'LEGAL / COOKIE POLICY',
       title: 'Cookie Policy',
-      subtitle: 'Categories, storage keys, and consent controls on carbon-un1ca.alri.dev',
+      subtitle: 'Categories, storage keys, and consent controls on un1ca-carbon.alri.dev',
       sections: [
         {
           id: 'what',
           num: '01',
           title: 'How We Use Cookies & Local Storage',
           paragraphs: [
-            'UN1CA Carbon uses minimal local storage strictly needed to keep carbon-un1ca.alri.dev functional and remember your privacy choices. All non-essential categories start turned OFF.',
+            'UN1CA Carbon uses minimal local storage strictly needed to keep un1ca-carbon.alri.dev functional and remember your privacy choices. All non-essential categories start turned OFF.',
           ],
         },
         {

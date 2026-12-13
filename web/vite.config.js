@@ -32,6 +32,7 @@ export default defineConfig({
   },
   build: {
     target: 'es2018',
+    assetsInlineLimit: 1024000,
     cssCodeSplit: false,
     emptyOutDir: true,
     rollupOptions: {
