@@ -16,6 +16,7 @@ route.mode=production
 source=web/dist/
 entry=main.arhtml
 route=/
+spa.routes=/releases, /bugs, /devlog, /install, /legal/*
 compile=main.js
 compile.lang=js
 obfuscate=yes
@@ -24,3 +25,10 @@ THIRD-PARTY NOTICES
 This distribution bundles React and React DOM (MIT License, Meta Platforms, Inc.)
 and lucide-react (ISC License, Lucide Contributors).
 */`
+
+
+[unit:notfound]
+source=web/dist/
+entry=404.html
+route=/404
+obfuscate=no
