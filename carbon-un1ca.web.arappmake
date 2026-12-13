@@ -41,6 +41,7 @@ ALRIGROUP@APPMAKE
     "carbon_un1ca_web",
     "config.arwe",
     "build/main.arweb",
+    "build/notfound.arweb",
     "robots.txt",
     "sitemap.xml"
   ]
