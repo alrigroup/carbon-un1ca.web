@@ -1,0 +1,34 @@
+ALRIGROUP@APPMAKE
+{
+  "name": "carbon-ota-worker",
+  "bin": "carbon-ota.worker.arapp",
+  "version": "1.3.0",
+  "runtime": "node",
+  "entry": "ota/server.mjs",
+  "permissions": [
+    "net:listen:3018",
+    "net:outbound:github.com:443",
+    "net:outbound:raw.githubusercontent.com:443",
+    "net:outbound:objects.githubusercontent.com:443"
+  ],
+  "platforms": {
+    "windows": {
+      "entry": "ota/server.mjs"
+    },
+    "linux": {
+      "entry": "ota/server.mjs"
+    },
+    "linux-x64": {
+      "entry": "ota/server.mjs"
+    },
+    "linux-arm64": {
+      "entry": "ota/server.mjs"
+    }
+  },
+  "files": [
+    "ota/server.mjs",
+    "ota/sync_ota.mjs",
+    "ota/dm1q.json"
+  ],
+  "description": "UN1CA Carbon OTA manifest server and GitHub auto-sync worker"
+}
