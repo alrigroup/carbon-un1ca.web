@@ -405,6 +405,13 @@ textarea {
   transform: translateY(1px);
 }
 
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .btn-primary {
   background: var(--accent-bg);
   color: var(--accent-fg);
@@ -1652,6 +1659,56 @@ textarea {
   color: var(--status-closed);
   background: var(--status-closed-bg);
   border-color: transparent;
+}
+
+.badge-draft {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+  font-weight: 600;
+}
+
+.release-mirrors-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.mirror-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-right: 0.15rem;
+}
+
+.mirror-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-secondary);
+}
+
+.mirror-pill-ready {
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.mirror-pill-ready:hover {
+  background: var(--surface-hover);
+}
+
+.mirror-pill-planned {
+  border-style: dashed;
+  color: var(--text-muted);
 }
 
 .release-name {
