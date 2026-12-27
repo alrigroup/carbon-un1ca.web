@@ -36,11 +36,11 @@ const PERF_PROFILES = {
 
 const NUDGE_SAMPLES = {
   EN: {
-    msg: 'Hey, did you flash the v1.2.1 hotfix yet?',
+    msg: 'Hey, did you flash the v1.3 build yet?',
     replies: ['Already running it 🔥', 'Verifying SHA-256 now', 'Zero drain overnight'],
   },
   PT: {
-    msg: 'E aí, já testou a bateria na v1.2.1?',
+    msg: 'E aí, já testou a bateria na v1.3?',
     replies: ['Já tô usando 🔥', 'Bateria absurda em standby', 'Vou baixar agora'],
   },
   ES: {
@@ -48,7 +48,7 @@ const NUDGE_SAMPLES = {
     replies: ['Súper fluida 🔥', 'Probando el modo LOG', 'Sin cierres forzados'],
   },
   JA: {
-    msg: 'v1.2.1のホットフィックスは入れましたか？',
+    msg: 'v1.3のビルドは入れましたか？',
     replies: ['もう入れたよ 🔥', '待機電力が最高', '今確認してる'],
   },
   DE: {
@@ -222,15 +222,26 @@ export function HomePage({ onNavigate }) {
               </p>
 
               <div className="hero-actions">
-                <a
-                  href={PRODUCT.driveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-lg hero-btn-primary"
-                >
-                  <span>Download ROM</span>
-                  <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
-                </a>
+                {PRODUCT.driveUrl.startsWith('#PREENCHER') ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-lg hero-btn-primary"
+                    onClick={() => onNavigate('/releases')}
+                  >
+                    <span>Download {PRODUCT.version} (Draft)</span>
+                    <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <a
+                    href={PRODUCT.driveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-lg hero-btn-primary"
+                  >
+                    <span>Download ROM</span>
+                    <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -658,7 +669,7 @@ export function HomePage({ onNavigate }) {
                   />
                   <h3 className="phone-card-title">Overnight Standby Telemetry</h3>
                 </div>
-                <span className="badge">dm1q · GZIF</span>
+                <span className="badge">dm1q · GZL3</span>
               </div>
               <div className="integrity-row">
                 <span className="integrity-key">Idle Screen-Off Drain</span>

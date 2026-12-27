@@ -2,7 +2,7 @@ ALRIGROUP@APPMAKE
 {
   "name": "carbon-un1ca-web",
   "bin": "carbon-un1ca.web.arapp",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "runtime": "native",
   "entry": "carbon-un1ca.web.exe",
   "platforms": {

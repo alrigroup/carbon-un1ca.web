@@ -23,7 +23,7 @@ export function InstallPage() {
           <span className="eyebrow">Flashing &amp; Verification</span>
           <h1 className="page-title">Installation Guide &amp; FAQ</h1>
           <p className="page-subtitle">
-            Step-by-step instructions for {PRODUCT.targetDevice}. Dirty flashing is supported from UN1CA Carbon IX v1.0, v1.1, and v1.2.
+            Step-by-step instructions for {PRODUCT.targetDevice}. Dirty flashing is supported from UN1CA Carbon IX v1.0, v1.1, v1.2, and v1.2.1.
           </p>
         </div>
       </header>
@@ -56,7 +56,7 @@ export function InstallPage() {
                   color: 'var(--text-secondary)',
                 }}
               >
-                {item.description}
+                {item.details || item.description}
               </p>
 
               {item.command && (

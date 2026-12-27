@@ -1,0 +1,21 @@
+{
+  "response": [
+    {
+      "version": "UN1CA Carbon IX 1.3 (GZL3)",
+      "datetime": 1798325650,
+      "device": "dm1q",
+      "filename": "UN1CA_Carbon_IX_1.3_dm1q_GZL3.zip",
+      "id": "un1ca-carbon-ix-1.3-dm1q-gzl3",
+      "incremental": false,
+      "source_version": "",
+      "source_datetime": 0,
+      "patch": "2026-12-05",
+      "sha256": "0fcb4b425d513871b611273ff916d8685107f3013617c06e766c314c73fdca8d",
+      "size": 8864496151,
+      "urls": [
+        "https://drive.google.com/file/d/1zMP0v5usSVnNqSCt1xUQe8hZcx3jhZ8a/view?usp=drive_link"
+      ],
+      "changelog": "• Base promovida para S911BXXSAGZL3 (One UI 9.0 • Android 17 • Patch 2026-12-05).\n• Correção definitiva Issue #17: HDR10/HDR10+ playback (YouTube HBM_HDR / DISPLAY_P3) e gravação 4K 60fps com tags BT.2020 reais (mantendo Log Video V1.0 e Audio Eraser).\n• Novo UN1CA Carbon OTA nativo (UI One UI × Carbon, notificação 12h, suporte a Google Drive + fallback de espelhos e Full/Delta OTA assinados).\n• Áudio S25 Ultra por Ronan + ViPER4Android-RE v2.1.1 + Camera Smooth Zoom + Dressroom-Advanced (GZL3) + Dynamic Island + Maximum Power Saving + Troubleshooting M3.\n• TWRP Carbon modded embutido (Archer, TWRP Team & ALRI Development) + assinatura oficial release-keys."
+    }
+  ]
+}
