@@ -157,6 +157,16 @@ export function Footer({ theme, onNavigate, onOpenCookies }) {
               </li>
               <li>
                 <a
+                  href={PRODUCT.carbonTwrpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-col-link"
+                >
+                  alrigroup/carbon-twrp
+                </a>
+              </li>
+              <li>
+                <a
                   href={PRODUCT.issuesUrl}
                   target="_blank"
                   rel="noopener noreferrer"

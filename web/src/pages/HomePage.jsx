@@ -85,7 +85,7 @@ const COMPARISON_ROWS = [
   {
     feature: 'Storage Encryption',
     stock: 'FBE v2 (stock)',
-    carbon: 'Authentic FBE v2 preserved — zero DFE hacks required',
+    carbon: 'Authentic FBE v2 preserved + Carbon TWRP on-demand non-destructive decrypt (zero DFE hacks)',
   },
   {
     feature: 'Source & Transparency',
@@ -629,6 +629,15 @@ export function HomePage({ onNavigate }) {
                   <span>Read Signing Architecture Devlog</span>
                   <ArrowRight size={14} aria-hidden="true" />
                 </button>
+                <a
+                  href={PRODUCT.carbonTwrpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  <span>Carbon TWRP on GitHub</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>

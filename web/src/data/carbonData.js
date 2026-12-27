@@ -21,6 +21,7 @@ export const PRODUCT = {
   maintainer: '@alexsanderalri',
   license: 'ARGLP & Upstream GPL-3.0',
   repoUrl: 'https://github.com/alrigroup/un1ca-carbon',
+  carbonTwrpUrl: 'https://github.com/alrigroup/carbon-twrp',
   issuesUrl: 'https://github.com/alrigroup/un1ca-carbon/issues',
   newIssueUrl: 'https://github.com/alrigroup/un1ca-carbon/issues/new',
   driveUrl: 'https://drive.google.com/file/d/1zMP0v5usSVnNqSCt1xUQe8hZcx3jhZ8a/view?usp=drive_link',
@@ -63,9 +64,9 @@ export const HIGHLIGHTS = [
   {
     id: 'authentic-fbe-v2',
     category: 'Storage Security',
-    title: 'Authentic FBE v2 Encryption',
-    metric: 'Hardware UFS 4.0 • Zero DFE',
-    summary: 'Preserves genuine Samsung hardware-backed File-Based Encryption on UFS 4.0 storage with full TWRP Format Data compatibility—no fragile Disable Force Encryption hacks.',
+    title: 'Authentic FBE v2 + Carbon TWRP Decrypt',
+    metric: 'On-Demand • Non-Destructive',
+    summary: 'Preserves genuine Samsung hardware-backed FBE v2 encryption on UFS 4.0. Custom Carbon TWRP (alrigroup/carbon-twrp) stays locked by default and decrypts Android 17 / One UI 9 on demand via PIN, password, or pattern—keyring-only with automatic /metadata and keystore2 protection, zero DFE hacks.',
   },
   {
     id: 'multilingual-now-nudge',
@@ -129,7 +130,7 @@ export const FALLBACK_RELEASES = [
       'Fixed HDR10 / HDR10+ (Issue #17): real HDR10+ playback (YouTube HBM_HDR / DISPLAY_P3) and 4K 60fps recording with true BT.2020 tags (preserving Log Video V1.0 & Audio Eraser).',
       'Introduced real native UN1CA Carbon OTA in Settings → Software Update (One UI × Carbon UI, 12h notifications, Full + Delta OTA, Google Drive & mirror fallback).',
       'Added S25 Ultra audio by Ronan, ViPER4Android-RE v2.1.1, Camera Smooth Zoom, Dressroom-Advanced (GZL3), Dynamic Island, Maximum Power Saving & Troubleshooting M3.',
-      'Bundled TWRP Carbon modded (credits: Archer, TWRP Team & ALRI Development) directly inside the ZIP with automatic OTA install support.',
+      'Bundled custom Carbon TWRP (github.com/alrigroup/carbon-twrp — Archer, TWRP Team & ALRI Development) with Full OLED UI and non-destructive on-demand Android 17 FBE decryption (locked by default).',
       'Rebased on S911BXXSAGZL3 (One UI 9.0 • Android 17 • 2026-12-05 patch) and signed end-to-end with OFFICIAL_CARBON_KEYS (release-keys, Enforcing).',
     ],
     changelogSections: [
@@ -158,10 +159,12 @@ export const FALLBACK_RELEASES = [
         ],
       },
       {
-        title: 'Embedded Custom Recovery (TWRP Carbon)',
+        title: 'Embedded Custom Recovery (Carbon TWRP)',
         items: [
-          'Integrated TWRP Carbon modded directly inside the official ROM ZIP (credits: Archer, TWRP Team & ALRI Development).',
-          'Fully compatible with automated OTA installation staging and verification.',
+          'Integrated custom modded Carbon TWRP (github.com/alrigroup/carbon-twrp — credits: Archer, TWRP Team & ALRI Development) directly inside the official ROM ZIP.',
+          'On-demand Android 17 / One UI 9 metadata + FBE decryption (locked by default; unlocks via PIN, Password, or 3×3 Pattern only when requested).',
+          'Non-destructive data safety: keyring-only ephemeral FBE unlock (de_keyinstall), automatic /metadata encryption key snapshot/restore, tmpfs keystore2 DB shielding, and safe hermesd gating.',
+          'Full OLED #000000 theme with live toggle to Stock TeamWin (carbon_theme), localized OTA overlay (Show/Hide Logs), and carbon_ota_prep automatic OTA staging.',
         ],
       },
       {
@@ -428,9 +431,9 @@ export const INSTALL_STEPS = [
   },
   {
     step: 3,
-    title: 'Boot Embedded TWRP Carbon & Prepare Partitions',
+    title: 'Boot Embedded Carbon TWRP & Prepare Partitions',
     warning: 'Clean installs require Format Data (typing yes) to initialize authentic Samsung FBE v2 encryption. Back up all internal storage beforehand.',
-    details: 'UN1CA Carbon IX v1.3 bundles TWRP Carbon modded (Archer, TWRP Team & ALRI Development) directly in the ZIP. For a clean install, go to Wipe > Format Data, type yes, and confirm. Upgrading from IX v1.0, v1.1, v1.2, or v1.2.1 supports dirty flashing or native OTA.',
+    details: 'UN1CA Carbon IX v1.3 bundles custom Carbon TWRP (github.com/alrigroup/carbon-twrp — Archer, TWRP Team & ALRI Development) directly in the ZIP. It stays locked by default and decrypts Android 17 / One UI 9 on demand via PIN, Password, or 3×3 Pattern without compromising your data. For a clean install, go to Wipe > Format Data, type yes, and confirm. Upgrading from IX v1.0, v1.1, v1.2, or v1.2.1 supports dirty flashing or native OTA.',
     command: null,
   },
   {
@@ -459,6 +462,11 @@ export const FAQ = [
     id: 'dirty-flash-vs-clean',
     question: 'Can I dirty flash IX v1.3 over an earlier UN1CA Carbon build?',
     answer: 'Yes. Upgrading from UN1CA Carbon IX v1.0, v1.1, v1.2, or v1.2.1 to IX v1.3 is supported via dirty flash in TWRP, adb sideload (wipe Cache and Dalvik after flashing), or the native UN1CA Carbon OTA updater. If you are coming from Stock One UI or another custom ROM, a full Format Data in TWRP is mandatory to properly initialize authentic Samsung FBE v2 encryption.',
+  },
+  {
+    id: 'carbon-twrp-decrypt',
+    question: 'How does Carbon TWRP decrypt Android 17 / One UI 9 without risking my data?',
+    answer: 'Carbon TWRP (github.com/alrigroup/carbon-twrp) boots locked by default and performs on-demand metadata + FBE decryption only when you enter your PIN, password, or 3×3 pattern. Kernel keys are loaded ephemerally into the keyring only (never persisted to disk), /metadata encryption keys are automatically snapshotted and restored around /data mounts, keystore2 runs against a tmpfs-shielded copy of persistent.sqlite, and hermesd is safely gated so normal Android boot and user data stay intact.',
   },
   {
     id: 'play-integrity-banking',
