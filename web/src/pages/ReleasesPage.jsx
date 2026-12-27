@@ -145,7 +145,7 @@ function applyOtaManifest(releaseList, otaEntries) {
     }
 
     const validUrls = rawUrls.filter(
-      (u) => !isPlaceholderValue(u) && /^https?:\/\//i.test(u)
+      (u) => !isPlaceholderValue(u) && (u.toLowerCase().startsWith('https://') || u.toLowerCase().startsWith('http://'))
     );
     if (validUrls.length > 0) {
       next.downloadUrl = validUrls[0];
