@@ -12,7 +12,7 @@ import carbonMarkCf from '../assets/carbon-mark-cf.jpg';
 
 const RELEASES_API = 'https://api.github.com/repos/alrigroup/un1ca-carbon/releases?per_page=10';
 const OTA_MANIFEST_URL = '/ota/dm1q.json';
-const CACHE_KEY_RELEASES = 'carbon_gh_releases_v1';
+const CACHE_KEY_RELEASES = 'carbon_gh_releases_v2';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
 function readReleasesCache() {
@@ -98,7 +98,13 @@ function findMatchingOtaEntry(rel, otaEntries) {
     if (byFile) return byFile;
   }
 
-  const verMatch = String(rel.tag || '').match(/(\d+\.\d+(?:\.\d+)?)/);
+  const relChannel = String(rel.channel || '').trim().toLowerCase();
+  const relTag = String(rel.tag || '').trim();
+  if (relChannel === 'prerelease' || relChannel === 'beta' || /beta|bit\d+/i.test(relTag)) {
+    return null;
+  }
+
+  const verMatch = relTag.match(/(\d+\.\d+(?:\.\d+)?)/);
   if (verMatch) {
     const token = verMatch[1];
     const tokenRe = new RegExp(`(^|[^0-9])${token.replace(/\./g, '\\.')}([^0-9]|$)`);
@@ -294,6 +300,13 @@ export function ReleasesPage() {
     syncReleases(false);
   }, [syncReleases]);
 
+  const latestStableTag = useMemo(() => {
+    const stable = releases.find(
+      (r) => r.channel !== 'prerelease' && r.channel !== 'beta' && !r.isDraft
+    );
+    return stable ? stable.tag : '';
+  }, [releases]);
+
   const filtered = useMemo(() => {
     if (channel === 'all') return releases;
     if (channel === 'hotfix') {
@@ -375,9 +388,10 @@ export function ReleasesPage() {
         </div>
 
         <div className="release-list">
-          {filtered.map((rel, index) => {
+          {filtered.map((rel) => {
             const isExpanded = expandedTag === rel.tag;
-            const isLatest = index === 0 && channel === 'all';
+            const isLatest =
+              channel === 'all' && Boolean(latestStableTag) && rel.tag === latestStableTag;
 
             return (
               <article key={rel.tag} className="release-card">

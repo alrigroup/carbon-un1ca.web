@@ -63,7 +63,7 @@ function mergeReleases(remoteList, fallbackList) {
         merged.push({
           tag,
           name: gh.name || `UN1CA Carbon ${tag}`,
-          channel: isHotfix ? 'hotfix' : 'stable',
+          channel: gh.prerelease ? 'prerelease' : isHotfix ? 'hotfix' : 'stable',
           publishedAt: gh.published_at || '',
           filename: `UN1CA_Carbon_${tag}_dm1q.zip`,
           size: 'See GitHub Release',
@@ -120,6 +120,11 @@ export function ReleasesHub() {
     fetchReleases();
     return () => controller.abort();
   }, []);
+
+  const latestStableTag =
+    releases.find(
+      (r) => r.channel !== 'prerelease' && r.channel !== 'beta' && !r.isDraft
+    )?.tag || '';
 
   const filteredReleases = releases.filter((rel) => {
     if (channelFilter === 'all') return true;
@@ -195,8 +200,9 @@ export function ReleasesHub() {
         </div>
 
         <div className="releases-list">
-          {filteredReleases.map((rel, index) => {
-            const isLatest = index === 0 && channelFilter === 'all';
+          {filteredReleases.map((rel) => {
+            const isLatest =
+              channelFilter === 'all' && Boolean(latestStableTag) && rel.tag === latestStableTag;
             const isExpanded = Boolean(expandedTags[rel.tag]);
             const isCopied = copiedTag === rel.tag;
 
@@ -209,8 +215,18 @@ export function ReleasesHub() {
                   <div className="release-title-group">
                     <div className="release-badges">
                       <span className="tag-pill">{rel.tag}</span>
-                      <span className={`tag-pill ${rel.channel === 'hotfix' ? 'hotfix' : 'stable'}`}>
-                        {rel.channel === 'hotfix' ? 'Hotfix' : 'Stable'}
+                      <span
+                        className={`tag-pill ${
+                          rel.channel === 'hotfix' || rel.channel === 'prerelease'
+                            ? 'hotfix'
+                            : 'stable'
+                        }`}
+                      >
+                        {rel.channel === 'prerelease'
+                          ? 'Pre-release'
+                          : rel.channel === 'hotfix'
+                            ? 'Hotfix'
+                            : 'Stable'}
                       </span>
                       {isLatest && <span className="tag-pill latest">Latest</span>}
                       <span className="release-date">

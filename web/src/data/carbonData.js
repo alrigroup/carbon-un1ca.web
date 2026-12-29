@@ -178,6 +178,43 @@ export const FALLBACK_RELEASES = [
     ],
   },
   {
+    tag: 'IX-v1.3-bit8-beta',
+    name: 'UN1CA Carbon IX v1.3 [BIT 8 BETA by AzizOUT] — Galaxy S23 (dm1q)',
+    channel: 'prerelease',
+    publishedAt: '2026-12-29T00:00:00Z',
+    baseFirmware: 'BIT 8 BETA (GZL3 Port)',
+    securityPatch: '2026-12-05',
+    filename: 'UN1CA_Carbon_IX_1.3_dm1q_GZL3_BIT8_BETAByAzizOut.zip',
+    size: '8.22 GiB',
+    sha256: '',
+    downloadUrl: 'https://drive.google.com/file/d/1dLo1moG0DSlkdziCahWWl5NdzaFmWxCk/view?usp=drivesdk',
+    mirrors: [
+      {
+        id: 'gdrive',
+        label: 'Google Drive (Primary)',
+        url: 'https://drive.google.com/file/d/1dLo1moG0DSlkdziCahWWl5NdzaFmWxCk/view?usp=drivesdk',
+        status: 'ready',
+        primary: true,
+      },
+    ],
+    releaseUrl: 'https://github.com/alrigroup/un1ca-carbon/releases/tag/IX-v1.3-bit8-beta',
+    highlights: [
+      'Experimental Firmware BIT 8 BETA build ported by AzizOUT, based on UN1CA Carbon IX v1.3 (GZL3).',
+      'Intended strictly for Galaxy S23 (dm1q) users on Firmware BIT 8 who want to test One UI 9.0 / Android 17.',
+      'Users on Firmware BIT A (SW REV: A) should install the official stable IX-v1.3 release instead.',
+    ],
+    changelogSections: [
+      {
+        title: 'Release Notes & Compatibility',
+        items: [
+          'Experimental Firmware BIT 8 BETA port by AzizOUT based on UN1CA Carbon IX v1.3 (GZL3, security patch 2026-12-05).',
+          'Do not mix with the official BIT A OTA feed (/ota/dm1q.json); this prerelease is distributed separately as a manual ZIP download.',
+          'If your device is on Firmware BIT A (SW REV: A), use the official stable IX-v1.3 release instead.',
+        ],
+      },
+    ],
+  },
+  {
     tag: 'IX-v1.2.1',
     name: 'UN1CA Carbon IX v1.2.1 [One UI 9.0 Stable / GZIF] — Galaxy S23 (dm1q)',
     channel: 'hotfix',
