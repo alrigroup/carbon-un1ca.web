@@ -642,11 +642,25 @@ export const CREDITS_GROUPS = [
       'Open-source upstream frameworks and community-maintained bootloader variants.',
     members: [
       {
-        name: 'UN1CA Project',
-        role: 'Upstream Framework & Base',
-        tag: 'BlackMesa123 & Rezoss-Reza',
+        name: 'UN1CA Project (salvogiangri / BlackMesa123 & Team)',
+        role: 'Original Foundation',
+        tag: 'Upstream Base',
         contribution:
-          'Upstream UN1CA One UI porting framework (salvogiangri / BlackMesa123) and sembilan OTA design inspiration (Rezoss-Reza).',
+          'The original UN1CA project and team whose One UI porting framework served as the foundation upon which UN1CA Carbon was built.',
+      },
+      {
+        name: 'Rezoss-Reza',
+        role: 'One UI 9.0 / Android 17 Porting',
+        tag: 'UN1CA Sembilan',
+        contribution:
+          'Ported and patched the legacy UN1CA project forward to the One UI 9.0 / Android 17 base and inspired the native OTA architecture.',
+      },
+      {
+        name: 'NPL Team (Cosine & Ninzanerdk)',
+        role: 'NPL ROM Components & Mods',
+        tag: 'NPL ROM',
+        contribution:
+          'Credited for their work on NPL ROM modules, mods, and assets integrated into UN1CA Carbon.',
       },
       {
         name: 'AzizOUT',
