@@ -9,6 +9,7 @@ const NAV_ROUTES = [
   { path: '/bugs', label: 'Known Bugs' },
   { path: '/devlog', label: 'Devlog' },
   { path: '/install', label: 'Install' },
+  { path: '/credits', label: 'Credits' },
 ];
 
 export function Navbar({ route, theme, onToggleTheme, onNavigate }) {

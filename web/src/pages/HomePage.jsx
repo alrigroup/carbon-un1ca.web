@@ -778,6 +778,19 @@ export function HomePage({ onNavigate }) {
                 <ArrowRight size={14} aria-hidden="true" />
               </div>
             </button>
+
+            <button type="button" className="explore-card" onClick={() => onNavigate('/credits')}>
+              <div>
+                <h3 className="explore-card-title">Credits &amp; Team</h3>
+                <p className="explore-card-desc">
+                  Project leadership, ALRI Development team, HDR/audio/recovery contributors, and upstream bases.
+                </p>
+              </div>
+              <div className="explore-card-foot">
+                <span>/credits</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </div>
+            </button>
           </div>
         </div>
       </section>

@@ -127,7 +127,7 @@ export const FALLBACK_RELEASES = [
     ],
     releaseUrl: 'https://github.com/alrigroup/un1ca-carbon/releases/tag/IX-v1.3',
     highlights: [
-      'Fixed HDR10 / HDR10+ (Issue #17): real HDR10+ playback (YouTube HBM_HDR / DISPLAY_P3) and 4K 60fps recording with true BT.2020 tags (preserving Log Video V1.0 & Audio Eraser).',
+      'Fixed HDR10 / HDR10+ (Issue #17): real HDR10+ playback (YouTube HBM_HDR / DISPLAY_P3) and 4K 60fps recording with true BT.2020 tags (HDR libraries patched by @Io2349io; preserving Log Video V1.0 & Audio Eraser).',
       'Introduced real native UN1CA Carbon OTA in Settings → Software Update (One UI × Carbon UI, 12h notifications, Full + Delta OTA, Google Drive & mirror fallback).',
       'Added S25 Ultra audio by Ronan, ViPER4Android-RE v2.1.1, Camera Smooth Zoom, Dressroom-Advanced (GZL3), Dynamic Island, Maximum Power Saving & Troubleshooting M3.',
       'Bundled custom Carbon TWRP (github.com/alrigroup/carbon-twrp — Archer, TWRP Team & ALRI Development) with Full OLED UI and non-destructive on-demand Android 17 FBE decryption (locked by default).',
@@ -139,6 +139,7 @@ export const FALLBACK_RELEASES = [
         items: [
           'Restored real HDR10+ playback across YouTube and streaming apps with proper HBM_HDR and DISPLAY_P3 handling.',
           'Fixed 4K 60fps HDR10+ camera recording with true BT.2020 color tags while preserving native Log Video V1.0 and Audio Eraser.',
+          'HDR libraries patching contributed by @Io2349io.',
         ],
       },
       {
@@ -524,5 +525,138 @@ export const FAQ = [
     id: 'play-system-and-galaxy-store',
     question: 'Will Google Play System Updates or Galaxy Store break system apps?',
     answer: 'No. In IX v1.2, we preserved native Galaxy S23 apexd and gsid binaries so Android 17 Google Play System (Mainline) updates stage and persist across reboots without rolling back. We also bumped AODService_v80 versionCode to 999999999 so Galaxy Store recognizes it as up to date and never triggers signature-mismatch update errors.',
+  },
+];
+
+export const CREDITS_GROUPS = [
+  {
+    id: 'core-leadership',
+    eyebrow: 'Core Leadership & Organization',
+    title: 'Project Owner & ALRI Development Team',
+    description:
+      'UN1CA Carbon is owned and directed by @alexsanderalri, built together with the entire ALRI Development engineering team.',
+    members: [
+      {
+        name: '@alexsanderalri',
+        role: 'Project Owner, Commander & Lead Architect',
+        tag: 'Founder',
+        primary: true,
+        contribution:
+          'Commands and owns the UN1CA Carbon project—directing architecture, Carbon Engine C++20, RSA-4096 signing, native OTA infrastructure, Carbon TWRP, and release engineering for Galaxy S23 (dm1q).',
+        url: 'https://github.com/alexsanderalri',
+        urlLabel: 'GitHub Profile',
+      },
+      {
+        name: 'ALRI Development Team',
+        role: 'Core Engineering & ALRI Group',
+        tag: 'Core Team',
+        primary: true,
+        contribution:
+          'A sincere thank-you to the entire ALRI Development team for building, auditing, testing, and maintaining UN1CA Carbon together across ROM engineering, infrastructure, security, and web systems.',
+        url: 'https://alri.dev/',
+        urlLabel: 'alri.dev',
+      },
+    ],
+  },
+  {
+    id: 'display-camera-audio',
+    eyebrow: 'Feature Contributors',
+    title: 'Display, Camera & Audio',
+    description:
+      'Specialized fixes, patches, and ports powering HDR10+, camera capabilities, and flagship audio tuning.',
+    members: [
+      {
+        name: '@Io2349io',
+        role: 'HDR Libraries Patching',
+        tag: 'IX-v1.3 • Issue #17',
+        contribution:
+          'Patched the HDR libraries enabling real HDR10/HDR10+ playback (HBM_HDR / DISPLAY_P3) and proper 4K 60fps HDR10+ camera tone mapping on Galaxy S23 (dm1q).',
+      },
+      {
+        name: 'Ronan',
+        role: 'Galaxy S25 Ultra Audio Tuning',
+        tag: 'IX-v1.3',
+        contribution:
+          'Contributed Galaxy S25 Ultra audio modifications and acoustic tuning integrated into UN1CA Carbon IX v1.3.',
+      },
+      {
+        name: 'Ufuk Kilidi',
+        role: 'Horizontal Lock 360° Engine',
+        tag: 'Upcoming v1.4',
+        contribution:
+          'Author of the Horizontal Lock 360° engine planned for upcoming UN1CA Carbon v1.4.',
+      },
+      {
+        name: 'ViPER4Android-RE Team',
+        role: 'Audio Processing Engine',
+        tag: 'v2.1.1',
+        contribution:
+          'Maintainers of ViPER4Android-RE v2.1.1 integrated for advanced audio equalization and DSP control.',
+      },
+    ],
+  },
+  {
+    id: 'recovery-kernel-root',
+    eyebrow: 'Low-Level Platform',
+    title: 'Recovery, Kernel & Stealth Root',
+    description:
+      'Upstream foundations behind Carbon TWRP decryption, Snapdragon 8 Gen 2 kernel performance, and clean attestation.',
+    members: [
+      {
+        name: 'Archer & TWRP Team',
+        role: 'TWRP Base for dm1q',
+        tag: 'Carbon TWRP',
+        contribution:
+          'Base Team Win Recovery Project build for Galaxy S23 (dm1q) that Carbon TWRP builds upon.',
+        url: 'https://github.com/alrigroup/carbon-twrp',
+        urlLabel: 'Carbon TWRP Repo',
+      },
+      {
+        name: 'naden01',
+        role: 'Reference FBE Decryption Architecture',
+        tag: 'android_device_samsung_pa1q',
+        contribution:
+          'Reference Android 17 / One UI 9 decryption architecture (S25 pa1q) adapted for non-destructive on-demand dm1q decryption in Carbon TWRP.',
+      },
+      {
+        name: 'GoRhanHee',
+        role: 'Snapdragon 8 Gen 2 Kernel',
+        tag: 'Linux 5.15.220',
+        contribution:
+          'Maintainer of the GoRhanHee Linux 5.15.220 kernel tuned with WALT scheduling and DLKM synchronization for sm8550/kalama.',
+      },
+      {
+        name: 'KernelSU-Next, SuSFS & NoMount',
+        role: 'Stealth Root & Mount-Hiding Stack',
+        tag: 'Kernel Stack',
+        contribution:
+          'Integrated kernel-level root management, SuSFS v2.3.0 stealth hooks, and NoMount v2.2.0 keeping Play Integrity Strong.',
+      },
+    ],
+  },
+  {
+    id: 'upstream-community',
+    eyebrow: 'Ecosystem',
+    title: 'Upstream & Community Ports',
+    description:
+      'Open-source upstream frameworks and community-maintained bootloader variants.',
+    members: [
+      {
+        name: 'UN1CA Project',
+        role: 'Upstream Framework & Base',
+        tag: 'BlackMesa123 & Rezoss-Reza',
+        contribution:
+          'Upstream UN1CA One UI porting framework (salvogiangri / BlackMesa123) and sembilan OTA design inspiration (Rezoss-Reza).',
+      },
+      {
+        name: 'AzizOUT',
+        role: 'Community Port Maintainer',
+        tag: 'IX-v1.3-bit8-beta',
+        contribution:
+          'Maintainer of the experimental Firmware BIT 8 BETA port based on UN1CA Carbon IX v1.3 (GZL3) for BIT 8 Galaxy S23 devices.',
+        url: 'https://github.com/alrigroup/un1ca-carbon/releases/tag/IX-v1.3-bit8-beta',
+        urlLabel: 'Release Notes',
+      },
+    ],
   },
 ];

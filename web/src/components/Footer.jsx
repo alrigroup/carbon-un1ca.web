@@ -139,6 +139,15 @@ export function Footer({ theme, onNavigate, onOpenCookies }) {
                   Install &amp; FAQ
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-col-link"
+                  onClick={() => onNavigate('/credits')}
+                >
+                  Credits &amp; Contributors
+                </button>
+              </li>
             </ul>
           </div>
 

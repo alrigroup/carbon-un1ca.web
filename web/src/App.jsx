@@ -8,6 +8,7 @@ import { ReleasesPage } from './pages/ReleasesPage.jsx';
 import { BugsPage } from './pages/BugsPage.jsx';
 import { DevlogPage } from './pages/DevlogPage.jsx';
 import { InstallPage } from './pages/InstallPage.jsx';
+import { CreditsPage } from './pages/CreditsPage.jsx';
 
 const KNOWN_ROUTES = new Set([
   '/',
@@ -15,6 +16,7 @@ const KNOWN_ROUTES = new Set([
   '/bugs',
   '/devlog',
   '/install',
+  '/credits',
   '/legal/terms',
   '/legal/privacy',
   '/legal/cookies',
@@ -116,6 +118,8 @@ export default function App() {
         return <DevlogPage />;
       case '/install':
         return <InstallPage />;
+      case '/credits':
+        return <CreditsPage />;
       case '/':
       default:
         return <HomePage onNavigate={navigate} />;
