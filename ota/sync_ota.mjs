@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Copyright (c) 2026 ALRIGROUP and its affiliates.
+ * Copyright (c) 2027 ALRIGROUP and its affiliates.
  * Zero-dependency GitHub OTA manifest syncer for un1ca-carbon.alri.dev.
  *
  * By default checks:

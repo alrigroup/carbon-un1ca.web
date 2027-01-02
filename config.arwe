@@ -4,7 +4,7 @@ name=carbon-un1ca-web
 port=3017
 bind=127.0.0.1
 cache_busting=yes
-copyright=/*Copyright (c) 2026 ALRIGROUP. All rights reserved.*/
+copyright=/*Copyright (c) 2027 ALRIGROUP. All rights reserved.*/
 
 [arws]
 gateway=127.0.0.1:9500
