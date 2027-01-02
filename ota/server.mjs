@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Copyright (c) 2026 ALRIGROUP and its affiliates.
+ * Copyright (c) 2027 ALRIGROUP and its affiliates.
  * Zero-dependency ALRIOS Node worker serving /ota/dm1q.json for un1ca-carbon.alri.dev.
  *
  * Serves the bundled fallback manifest immediately at startup (Landlock-safe, in-memory)
